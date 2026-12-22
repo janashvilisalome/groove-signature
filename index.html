@@ -242,30 +242,30 @@ function build(show){
   const li = url(v.linkedin) || LINKEDIN;
   const logo = LOGO_URL || LOGO_EMBED;
   const ico = (src,alt,n) => `<img src="${src}" width="${n}" height="${n}" alt="${alt}" style="display:block;width:${n}px;height:${n}px;border:0;">`;
-  const row = (src,alt,href,label) => `<tr><td valign="middle" style="padding:4px 8px 4px 0;">${ico(src,alt,18)}</td><td valign="middle" style="padding:4px 0;font-size:12px;line-height:14px;white-space:nowrap;"><a href="${href}" style="color:#14121F;text-decoration:none;">${label}</a></td></tr>`;
+  const row = (src,alt,href,label) => `<tr><td valign="middle" style="padding:3px 8px 3px 0;">${ico(src,alt,18)}</td><td valign="middle" style="padding:3px 0;font-size:12px;line-height:14px;white-space:nowrap;"><a href="${href}" style="color:#14121F;text-decoration:none;">${label}</a></td></tr>`;
   const initials = (v.name||"Y N").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join("");
   const usePhoto = picMode==="photo" && photo;
   const pic = usePhoto
-    ? `<img src="${photo}" width="60" height="60" alt="${name}" style="display:block;width:60px;height:60px;border-radius:30px;border:2px solid #EFE8FF;">`
-    : `<img src="${GPIC}" width="64" height="64" alt="Groove" style="display:block;width:64px;height:64px;border-radius:32px;border:0;">`;
+    ? `<img src="${photo}" width="56" height="56" alt="${name}" style="display:block;width:56px;height:56px;border-radius:28px;border:2px solid #EFE8FF;">`
+    : `<img src="${GPIC}" width="56" height="56" alt="Groove" style="display:block;width:56px;height:56px;border-radius:28px;border:0;">`;
   const contacts = [row(IC.mail,"Email",`mailto:${esc(email)}`,esc(email))];
   if (v.phone) contacts.push(row(IC.phone,"Phone",`tel:${esc(v.phone.replace(/[^\d+]/g,""))}`,esc(v.phone)));
   if (url(v.linkedin)) contacts.push(row(IC.linkedin,"LinkedIn",esc(li),"LinkedIn"));
   const btn = meet ? `<a href="${esc(meet)}" style="display:inline-block;background:#FFFFFF;color:#6E37FF;font-family:${FONT};font-size:12px;font-weight:700;line-height:12px;text-decoration:none;padding:6px 10px;border-radius:749px;white-space:nowrap;">Book a meeting&nbsp;&rarr;</a>` : "";
 
-  return `<table cellpadding="0" cellspacing="0" border="0" width="472" style="width:472px;border-collapse:separate;border:1px solid #E7E3F3;border-radius:12px;font-family:${FONT};color:#14121F;background:#FFFFFF;">
-<tr><td style="padding:18px 20px;">
+  return `<table cellpadding="0" cellspacing="0" border="0" width="456" style="width:456px;border-collapse:separate;border:1px solid #E7E3F3;border-radius:12px;font-family:${FONT};color:#14121F;background:#FFFFFF;">
+<tr><td style="padding:14px 18px;">
 <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;"><tr>
-<td valign="middle" width="64" style="padding:0 14px 0 0;width:64px;min-width:64px;height:64px;">${pic}</td>
+<td valign="middle" width="56" style="padding:0 12px 0 0;width:56px;min-width:56px;height:56px;">${pic}</td>
 <td valign="middle" style="white-space:nowrap;">
 <div style="font-size:15px;line-height:20px;font-weight:700;color:#14121F;letter-spacing:-0.2px;">${name}</div>
 <div style="font-size:12px;line-height:15px;color:#6B6880;">${title}</div>
 </td>
-<td valign="middle" style="padding:0 18px;width:1px;"><div style="width:1px;height:72px;background:#E7E3F3;font-size:0;line-height:0;">&nbsp;</div></td>
+<td valign="middle" style="padding:0 16px;width:1px;"><div style="width:1px;height:58px;background:#E7E3F3;font-size:0;line-height:0;">&nbsp;</div></td>
 <td valign="middle" style="width:1%;"><table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">${contacts.join("")}</table></td>
 </tr></table>
 </td></tr>
-<tr><td bgcolor="#3B1C9E" style="background:#3B1C9E;background-image:linear-gradient(100deg,#160B36 0%,#2E1480 42%,#6E37FF 100%);border-radius:0 0 11px 11px;padding:10px 20px;">
+<tr><td bgcolor="#3B1C9E" style="background:#3B1C9E;background-image:linear-gradient(100deg,#160B36 0%,#2E1480 42%,#6E37FF 100%);border-radius:0 0 11px 11px;padding:8px 18px;">
 <table cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse;"><tr>
 <td valign="middle"><a href="${SITE}" style="text-decoration:none;"><img src="${IC.logo}" width="60" height="16" alt="Groove" style="display:block;width:60px;height:16px;border:0;"></a></td>
 <td valign="middle" align="right" style="white-space:nowrap;">
@@ -295,16 +295,16 @@ function banner(v,meet){
   const bits = [v.evPlace?esc(v.evPlace):"", v.stand?`Stand ${esc(v.stand)}`:""].filter(Boolean).join(" &nbsp;·&nbsp; ");
   const link = url(v.evBook);
   const label = "Book a meeting&nbsp;&rarr;";
-  const tile = t ? `<td valign="middle" style="padding:10px 0 10px 10px;">
+  const tile = t ? `<td valign="middle" style="padding:8px 0 8px 8px;">
 <table cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="border-collapse:separate;background:#FFFFFF;border-radius:9px;box-shadow:0 1px 2px rgba(46,20,128,.08);"><tr><td align="center" style="padding:7px 9px 6px;min-width:34px;white-space:nowrap;">
 <div style="font-size:13px;line-height:15px;font-weight:800;color:#14121F;letter-spacing:-0.3px;">${t.top}</div>
 <div style="font-size:12px;line-height:11px;font-weight:500;color:#6B6880;">${t.bot}</div>
 </td></tr></table></td>` : "";
-  return `<table cellpadding="0" cellspacing="0" border="0" width="472" bgcolor="#F1EAFF" style="width:472px;border-collapse:separate;margin-top:8px;background:#F1EAFF;background-image:linear-gradient(100deg,#F8F5FF 0%,#F0E9FF 100%);border:1px solid #E2D7FF;border-radius:12px;font-family:${FONT};"><tr>
-${tile}<td valign="middle" style="padding:9px 10px;">
+  return `<table cellpadding="0" cellspacing="0" border="0" width="456" bgcolor="#F1EAFF" style="width:456px;border-collapse:separate;margin-top:8px;background:#F1EAFF;background-image:linear-gradient(100deg,#F8F5FF 0%,#F0E9FF 100%);border:1px solid #E2D7FF;border-radius:12px;font-family:${FONT};"><tr>
+${tile}<td valign="middle" style="padding:8px 8px;">
 <div style="font-size:12px;line-height:16px;font-weight:700;color:#14121F;letter-spacing:-0.2px;">Meet Groove at ${show}</div>
 ${bits?`<div style="font-size:12px;line-height:14px;color:#5E5975;white-space:nowrap;">${bits}</div>`:""}</td>
-${link?`<td valign="middle" align="right" style="padding:10px 12px 10px 0;"><a href="${esc(link)}" style="display:inline-block;background:#6E37FF;background-image:linear-gradient(100deg,#4F1FD6 0%,#6E37FF 100%);color:#FFFFFF;font-size:12px;font-weight:700;line-height:14px;text-decoration:none;padding:8px 15px;border-radius:749px;white-space:nowrap;">${label}</a></td>`:""}
+${link?`<td valign="middle" align="right" style="padding:8px 10px 8px 0;"><a href="${esc(link)}" style="display:inline-block;background:#6E37FF;background-image:linear-gradient(100deg,#4F1FD6 0%,#6E37FF 100%);color:#FFFFFF;font-size:12px;font-weight:700;line-height:14px;text-decoration:none;padding:7px 12px;border-radius:749px;white-space:nowrap;">${label}</a></td>`:""}
 </tr></table>`;
 }
 
